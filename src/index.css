@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0A0A0B;
+    --bg-secondary: #151516;
+    --bg-elevated: #1C1C1F;
+    --text-primary: #F5F5F7;
+    --text-secondary: #8E8E93;
+    --text-muted: #48484A;
+    --accent-copper: #B87333;
+    --accent-copper-light: #D4956A;
+    --accent-steel: #8A9AAB;
+    --success: #30D158;
+    --warning: #FF9F0A;
+    --error: #FF453A;
+    --radius: 0.625rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--text-muted);
+  }
+
+  html, 
+  body, 
+  #root {
+    max-width: 100%;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    touch-action: pan-y;
+  }
+
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-copper);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#B87333] hover:bg-[#D4956A] text-white px-8 py-4 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_8px_32px_rgba(184,115,51,0.2)];
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border-[1.5px] border-[#D2D2D7] text-[#1D1D1F] px-8 py-4 rounded-xl text-sm font-semibold transition-all hover:border-[#B87333] hover:text-[#B87333];
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-[#1D1D1F] px-8 py-4 rounded-xl text-sm font-semibold transition-all hover:bg-[#F5F5F7];
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Copper gradient orb animation */
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+.animate-orb {
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+/* Scroll indicator bounce */
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-in-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-in-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.animate-fade-in-delay-4 { animation-delay: 0.4s; opacity: 0; }
